@@ -2,9 +2,5 @@
 #include <string.h>
 
 int main(){
-    // unsigned char arrow = '↙';
-    char z;
-    scanf("%c",&z);
-    int x = (z-'A')+1;
-    printf("%d", x);
+    printf("%d", checkLUU(x,y,board,color))
 }

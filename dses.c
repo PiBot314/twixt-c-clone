@@ -7,7 +7,7 @@
 #define RESET "\x1b[0m" // MUST be used to reset the color
 
 int board_size = 6;
-int debugging = 1;
+int debugging = 0;
 
 typedef struct Hole
 {

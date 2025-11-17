@@ -1,3 +1,5 @@
+//this file stands as a monument for all the failed attempts I made for checkPlace. It's not exhaustive :'(
+
 debugging = 0;
 board_size = 0;
 
