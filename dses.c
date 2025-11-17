@@ -37,7 +37,7 @@ int winFlavor(char color)
         printf(RED WHITE_BG "  RRRR   EEE   D   D                    \n" RESET);
         printf(RED WHITE_BG "  R  R   E     D   D                    \n" RESET);
         printf(RED WHITE_BG "  R   R  EEEE  DDDD                     \n" RESET);
-        printf(RED WHITE_BG "                                        \n" RESET);
+        printf(RED WHITE_BG "                                        " RESET "\n");
     }
     else if (color == 'b')
     {
@@ -516,13 +516,13 @@ int checkRUU(int x, int y, Hole ***board, char color)
             if (debugging)
                 printf("color and coord allowed (RUU)");
             
-            int lP1 = (board[y - 1][x + 1]->rLink == ' '); 
-            int lP2 = (board[y - 1][x]->dLink != '/');     
-            int lP3 = (board[y - 1][x + 1]->dLink == ' '); 
-            int lP4 = (board[y - 2][x + 1]->rLink != '/'); 
-            int lP5 = (board[y][x + 1]->dLink != '/');     
-            int lP6 = (board[y][x + 1]->rLink != '/');     
-            int lP7 = (board[y][x]->dLink == ' ');         
+            int lP1 = (board[y - 1][x]->rLink == ' '); 
+            int lP2 = (board[y - 1][x]->dLink == ' ');     
+            int lP3 = (board[y - 1][x + 1]->dLink != '\\'); 
+            int lP4 = (board[y - 2][x + 1]->dLink == ' '); 
+            int lP5 = (board[y-2][x]->dLink != '\\');     
+            int lP6 = (board[y-2][x]->rLink != '\\');     
+            int lP7 = (board[y][x]->rLink != '\\');         
             allowed = lP1 * lP2 * lP3 * lP4 * lP5 * lP6 * lP7;
         }
     }
@@ -543,13 +543,13 @@ int checkRRU(int x, int y, Hole ***board, char color)
             if (debugging)
                 printf("color and coord allowed (RRU)");
             
-            int lP1 = (board[y][x + 1]->dLink == ' '); 
-            int lP2 = (board[y][x]->dLink != '/');     
-            int lP3 = (board[y][x + 1]->rLink == ' '); 
-            int lP4 = (board[y - 1][x + 1]->rLink != '/'); 
-            int lP5 = (board[y][x + 2]->dLink != '/');     
-            int lP6 = (board[y][x + 2]->rLink != '/');     
-            int lP7 = (board[y - 1][x + 2]->rLink == ' '); 
+            int lP1 = (board[y][x + 1]->rLink != '\\'); 
+            int lP2 = (board[y][x]->rLink == ' ');     
+            int lP3 = (board[y-1][x + 2]->dLink != '\\'); 
+            int lP4 = (board[y - 1][x]->rLink != '\\'); 
+            int lP5 = (board[y-1][x]->dLink != '\\');     
+            int lP6 = (board[y-1][x+1]->rLink == ' ');     
+            int lP7 = (board[y - 1][x+1]->rLink == ' '); 
             allowed = lP1 * lP2 * lP3 * lP4 * lP5 * lP6 * lP7;
         }
     }
@@ -570,13 +570,13 @@ int checkRDD(int x, int y, Hole ***board, char color)
             if (debugging)
                 printf("color and coord allowed (RDD)");
             
-            int lP1 = (board[y + 1][x + 1]->rLink == ' '); 
-            int lP2 = (board[y + 1][x]->dLink == ' ');     
-            int lP3 = (board[y + 1][x + 1]->dLink != '\\'); 
-            int lP4 = (board[y + 2][x + 1]->dLink == ' '); 
-            int lP5 = (board[y + 2][x]->dLink != '\\');    
-            int lP6 = (board[y + 2][x + 1]->rLink != '\\'); 
-            int lP7 = (board[y][x + 1]->rLink != '\\');    
+            int lP1 = (board[y][x]->rLink != '/'); 
+            int lP2 = (board[y][x]->dLink == ' ');     
+            int lP3 = (board[y + 1][x]->rLink == ' '); 
+            int lP4 = (board[y + 1][x]->dLink != '/'); 
+            int lP5 = (board[y + 2][x]->rLink != '/');    
+            int lP6 = (board[y][x + 1]->dLink != '/'); 
+            int lP7 = (board[y+1][x + 1]->dLink == ' ');    
             allowed = lP1 * lP2 * lP3 * lP4 * lP5 * lP6 * lP7;
         }
     }
@@ -594,13 +594,13 @@ int checkRRD(int x, int y, Hole ***board, char color)
         int color_match = (board[y + 1][x + 2]->color == color);
         if (color_match)
         {
-            int lP1 = (board[y + 1][x + 1]->dLink == ' '); 
-            int lP2 = (board[y + 1][x]->dLink != '\\');    
-            int lP3 = (board[y + 1][x + 1]->rLink != '\\'); 
-            int lP4 = (board[y + 1][x + 2]->dLink != '\\'); 
-            int lP5 = (board[y][x + 2]->rLink != '\\');    
-            int lP6 = (board[y + 1][x + 2]->rLink == ' '); 
-            int lP7 = (board[y][x + 1]->rLink == ' ');     
+            int lP1 = (board[y][x]->rLink == ' '); 
+            int lP2 = (board[y][x]->dLink != '/');    
+            int lP3 = (board[y][x + 1]->rLink != '/'); 
+            int lP4 = (board[y][x + 1]->dLink == ' '); 
+            int lP5 = (board[y][x + 2]->dLink != '/');    
+            int lP6 = (board[y + 1][x]->rLink != '/'); 
+            int lP7 = (board[y+1][x + 1]->rLink == ' ');     
             allowed = lP1 * lP2 * lP3 * lP4 * lP5 * lP6 * lP7;
         }
     }
