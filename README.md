@@ -4,6 +4,11 @@ This is a self made version of the game twixt. It was done as part of a Computer
 
 To execute currently just gcc dses.c and run ./a.out.
 
+Note:
+Board is as follows
+A slash **below** a hole represents 2 Horizontal one vertical motion (hard to convey)
+A slash **horizontal** to a hole represents 2 vertical one horizontal motion (looks nice)
+
 Future plans: Not much, just splitting it up into header files.
 
 Potential Changes: A lot. Conceptually LLU and RRU should be mirror images of each other. I feel like there should be a cleaner way to execute the check possible links functions maybe something to do with rotation and reflection.
