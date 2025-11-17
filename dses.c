@@ -424,57 +424,177 @@ int placePeg(Hole ***board, int x, int y, char PlayerColor)
     }
 }
 
-int testPegEdgeCases(Hole ***board, int checkPegPlacement)
+int testPegEdgeCases(Hole ***board)
 {
     makeSpace();
-    if (checkPegPlacement)
-    {
-        printf("Checking Out of bounds\n");
+
+    printf("Checking Out of bounds\n");
         placePeg(board, 0, 1, 'b');
         placePeg(board, 1, 0, 'b');
         placePeg(board, 1, 7, 'b');
         placePeg(board, 7, 1, 'b');
-        printf("Checking RED Corners\n");
+    printf("Checking RED Corners\n");
         placePeg(board, 1, 1, 'r');                   // Left Top Corner
         placePeg(board, 1, board_size, 'r');          // Left Bottom Corner
         placePeg(board, board_size, 1, 'r');          // Right Top Corner
         placePeg(board, board_size, board_size, 'r'); // Right Bottom Corner
-        printf("Checking BLUE Corners\n");
+    printf("Checking BLUE Corners\n");
         placePeg(board, 1, 1, 'b');                   // Left Top Corner
         placePeg(board, 1, board_size, 'b');          // Left Bottom Corner
         placePeg(board, board_size, 1, 'b');          // Right Top Corner
         placePeg(board, board_size, board_size, 'b'); // Right Bottom Corner
-        printf("Checking Blue Edges\n");
+    printf("Checking Blue Edges\n");
         placePeg(board, board_size / 2, board_size, 'b'); // Bottom Edge
         placePeg(board, 1, board_size / 2, 'b');          // Left Edge
         placePeg(board, board_size, board_size / 2, 'b'); // Right Edge
         placePeg(board, board_size / 2, 1, 'b');          // Top Edge
-        printf("Checking RED Edges\n");
+    printf("Checking RED Edges\n");
         placePeg(board, board_size / 2 + 1, board_size, 'r'); // Bottom Edge
         placePeg(board, 1, board_size / 2 + 1, 'r');          // Left Edge
         placePeg(board, board_size, board_size / 2 + 1, 'r'); // Right Edge
         placePeg(board, board_size / 2 + 1, 1, 'r');          // Top Edge
-        makeSpace();
-        displayBoard(board);
-        makeSpace();
-        printf("Checking Blue Normal Locn\n");
+    makeSpace();
+    displayBoard(board);
+    makeSpace();
+    printf("Checking Blue Normal Locn\n");
         placePeg(board, 3, 4, 'b');
-        printf("Checking Red Normal Locn\n");
+    printf("Checking Red Normal Locn\n");
         placePeg(board, 4, 3, 'r');
-        printf("Checking Blue Overwrite Attempt\n");
+    printf("Checking Blue Overwrite Attempt\n");
         placePeg(board, 4, 3, 'b');
         placePeg(board, 3, 4, 'b');
         placePeg(board, 3, 4, 'r');
-        printf("Checking Red Overwrite Attempt\n");
+    printf("Checking Red Overwrite Attempt\n");
         placePeg(board, 3, 4, 'r');
         placePeg(board, 4, 3, 'r');
         placePeg(board, 4, 3, 'b');
-        makeSpace();
-        displayBoard(board);
-        makeSpace();
-    }
+    makeSpace();
+    displayBoard(board);
+    makeSpace();
     makeSpace();
     return 1;
+}
+
+int testLinkEdgeCases(Hole ***board){
+    makeSpace();
+    printf(WHITE_BG "STARTING LINK TEST" RESET "\n");
+    makeSpace();
+
+    printf("Testing Middle-Board Link\n");
+        placePeg(board, 3, 3, 'r'); // Peg at C3
+        placePeg(board, 5, 4, 'r'); // Peg at E4
+    makeSpace();
+
+    printf("Testing Middle-Board Link\n");
+    placePeg(board, 2, 5, 'b'); // Peg at B5
+    placePeg(board, 4, 6, 'b'); // Peg at D6
+    makeSpace();
+
+    printf("Testing Near Corner Link\n");
+    placePeg(board, 2, 2, 'r'); // Peg at B2
+    placePeg(board, 4, 3, 'r'); // Peg at D3
+    makeSpace();
+
+    printf("Testing No-Link\n");
+    placePeg(board, 6, 2, 'b'); // Peg at F2
+    makeSpace();
+
+    printf("Testing Link-Blocking\n");
+    placePeg(board, 3, 1, 'b'); // Peg at C1
+    placePeg(board, 5, 2, 'b'); // Peg at E2
+    displayBoard(board);
+    
+    placePeg(board, 4, 1, 'r');
+    placePeg(board, 2, 2, 'r'); // 
+    printf("Two prev links should stay, but no new link after that\n");
+    makeSpace();
+
+    displayBoard(board);
+    makeSpace();
+    printf(WHITE_BG "LINK TEST COMPLETE" RESET "\n");
+    makeSpace();
+    return 1;
+}
+
+int testWinCases(board){
+    int winResult;
+    makeSpace();
+    printf(WHITE_BG "STARTING WINNING TEST" RESET "\n"); // The Blue test will run on the same board as the Red test
+    makeSpace();
+
+    printf("TEST 1: RED WIN\n");
+    placePeg(board, 2, 1, 'r'); // B1 (1,0)
+    placePeg(board, 4, 2, 'r'); // D2 (3,1)
+    placePeg(board, 2, 3, 'r'); // B3 (1,2)
+    placePeg(board, 4, 4, 'r'); // D4 (3,3)
+    placePeg(board, 2, 5, 'r'); // B5 (1,4)
+    placePeg(board, 4, 6, 'r'); // D6 (3,5) -> Reaches y=5 (bottom)
+
+    displayBoard(board);
+    winResult = hasWon(board);
+    printf("hasWon() result: %d should be 1\n", winResult);
+
+    makeSpace();
+
+    printf("TEST 2: BLUE WIN\n");
+
+    placePeg(board, 1, 2, 'b'); // A2 (0,1)
+    placePeg(board, 2, 4, 'b'); // B4 (1,3)
+    placePeg(board, 3, 2, 'b'); // C2 (2,1)
+    placePeg(board, 4, 4, 'b'); // D4 (3,3) -> This will fail (Red peg already there)
+    placePeg(board, 5, 2, 'b'); // E2 (4,1)
+    placePeg(board, 6, 4, 'b'); // F4 (5,3) -> Reaches x=5 (right)
+
+    displayBoard(board);
+    winResult = hasWon(board);
+    printf("hasWon() result: %d | should be -1\n", winResult);
+    makeSpace();
+    printf(WHITE_BG "--- WINNING TEST COMPLETE ---" RESET "\n");
+    makeSpace();
+    return 1;
+}
+
+int testEverything(){
+    printf("\ncreated board w/ fn\n");
+    Hole*** test_board_peg = (Hole ***) malloc(sizeof(Hole **) * board_size);
+    testPegEdgeCases(test_board_peg);
+    printf(WHITE_BG);
+    makeSpace();
+    printf(RESET "\n");
+    printf(WHITE_BG "\n CHECKED PEG PLACES\n" RESET);
+    printf(WHITE_BG);
+    makeSpace();
+    printf(RESET);
+    deleteBoard(test_board_peg);
+    scanf("%c");
+    Hole*** test_board_link = (Hole ***) malloc(sizeof(Hole **) * board_size);
+    test_board_link = createBoard(test_board_link);
+    testLinkEdgeCases(test_board_link);
+    printf(WHITE_BG);
+    makeSpace();
+    printf(RESET "\n");
+    printf(WHITE_BG "\n CHECKED LINK PLACES\n" RESET);
+    printf(WHITE_BG);
+    makeSpace();
+    printf(RESET);
+    deleteBoard(test_board_link);
+    printf(RESET "\n");
+    scanf("%c");
+    Hole*** test_board_win = (Hole ***) malloc(sizeof(Hole **) * board_size);
+    test_board_win = createBoard(test_board_win);
+    testWinCases(test_board_link); //actually only tests for board size 6. 
+    printf(WHITE_BG);
+    makeSpace();
+    printf(RESET "\n");
+    printf(WHITE_BG "\n CHECKED WIN\n" RESET);
+    printf(WHITE_BG);
+    makeSpace();
+    printf(RESET);
+    deleteBoard(test_board_win);
+    printf(RESET "\n");
+    printf(WHITE_BG "TESTED EVERYTHING HOPEFULLY. Continue to game.");
+    scanf("%c");
+
 }
 
 int winFlavor(char color)
@@ -651,21 +771,12 @@ int main()
         printf("STARTED\n");
     if (debugging)
         printf("Created 1 elem\n");
-    Hole ***board = (Hole ***) malloc(sizeof(Hole **) * board_size);
+    Hole*** board = (Hole ***) malloc(sizeof(Hole **) * board_size);
     if (debugging)
         printf("created board\n");
     board = createBoard(board);
-    if (debugging)
-    {
-        printf("\ncreated board w/ fn\n");
-        testAllEdgeCases(board, 1);
-        printf("\n5,5 peg\n");
-        placePeg(board, 5, 5, 'b');
-        printf("\n 2,2 peg\n");
-        placePeg(board, 2, 2, 'r');
-        displayBoard(board);
-    }
-    int won = 0; // won variable is not working properly. Correct later.
+    if (debugging) testEverything();
+    int won = 0;
     while (won == 0)
     {
         won = playerTurn(board, 'r');
