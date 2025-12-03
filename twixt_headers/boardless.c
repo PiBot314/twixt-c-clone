@@ -24,23 +24,23 @@ int winFlavor(char color)
     makeSpace();
     if (color == 'r')
     {
-        printf(RED WHITE_BG "                                        \n" RESET);
-        printf(RED WHITE_BG "  RRRR   EEEE  DDDD                     \n" RESET);
-        printf(RED WHITE_BG "  R   R  E     D   D   WINS!            \n" RESET);
-        printf(RED WHITE_BG "  RRRR   EEE   D   D                    \n" RESET);
-        printf(RED WHITE_BG "  R  R   E     D   D                    \n" RESET);
-        printf(RED WHITE_BG "  R   R  EEEE  DDDD                     \n" RESET);
+        printf(RED WHITE_BG "                                        " RESET "\n");
+        printf(RED WHITE_BG "  RRRR   EEEE  DDDD                     " RESET "\n");
+        printf(RED WHITE_BG "  R   R  E     D   D   WINS!            " RESET "\n");
+        printf(RED WHITE_BG "  RRRR   EEE   D   D                    " RESET "\n");
+        printf(RED WHITE_BG "  R  R   E     D   D                    " RESET "\n");
+        printf(RED WHITE_BG "  R   R  EEEE  DDDD                     " RESET "\n");
         printf(RED WHITE_BG "                                        " RESET "\n");
     }
     else if (color == 'b')
     {
-        printf(CYAN WHITE_BG "                                        \n" RESET);
-        printf(CYAN WHITE_BG "  BBBB   L     U   U  EEEE              \n" RESET);
-        printf(CYAN WHITE_BG "  B   B  L     U   U  E       WINS!     \n" RESET);
-        printf(CYAN WHITE_BG "  BBBB   L     U   U  EEE               \n" RESET);
-        printf(CYAN WHITE_BG "  B   B  L     U   U  E                 \n" RESET);
-        printf(CYAN WHITE_BG "  BBBB   LLLL   UUU   EEEE              \n" RESET);
-        printf(CYAN WHITE_BG "                                        \n" RESET);
+        printf(CYAN WHITE_BG "                                        " RESET "\n");
+        printf(CYAN WHITE_BG "  BBBB   L     U   U  EEEE              " RESET "\n");
+        printf(CYAN WHITE_BG "  B   B  L     U   U  E       WINS!     " RESET "\n");
+        printf(CYAN WHITE_BG "  BBBB   L     U   U  EEE               " RESET "\n");
+        printf(CYAN WHITE_BG "  B   B  L     U   U  E                 " RESET "\n");
+        printf(CYAN WHITE_BG "  BBBB   LLLL   UUU   EEEE              " RESET "\n");
+        printf(CYAN WHITE_BG "                                        " RESET "\n");
     }
     else
     {
