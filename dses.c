@@ -383,9 +383,9 @@ int hasWon(Hole ***board)
             if (hasReachedEdge(board, 0, board[0][i], checkedPlaces))
             {
                 win = 1;
-                for (int i = 0; i < board_size; i++)
+                for (int j = 0; j < board_size; j++)
                 {
-                    free(checkedPlaces[i]);
+                    free(checkedPlaces[j]);
                 }
                 free(checkedPlaces);
                 return win;
@@ -410,9 +410,9 @@ int hasWon(Hole ***board)
                 if (hasReachedEdge(board, 1, board[i][0], checkedPlaces))
                 {
                     win = -1;
-                    for (int i = 0; i < board_size; i++)
+                    for (int j = 0; j < board_size; j++)
                     {
-                        free(checkedPlaces[i]);
+                        free(checkedPlaces[j]);
                     }
                     free(checkedPlaces);
                     return -1;

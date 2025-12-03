@@ -98,18 +98,3 @@ int displayBoard(Hole ***board)
     }
     return 0;
 }
-
-int deleteBoard(Hole ***board)
-{
-    for (int i = 0; i < board_size; i++)
-    {
-        for (int j = 0; j < board_size; j++)
-        {
-            free(board[i][j]->linkedHoles);
-            free(board[i][j]);
-        }
-        free(board[i]);
-    }
-    free(board);
-    return 1;
-}
